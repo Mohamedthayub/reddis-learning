@@ -1,0 +1,25 @@
+what is reddis ?
+reddis (Remote Dictionary Server) is a open source,
+in memory data store used as a database,cache,message 
+broker,and streaming engine 
+
+For Example:
+if the frontend Request to backend that backend will request to MongoDB to get the data after
+the backend will send to the  frontend 
+
+suppose 10000 users visit the same product page 
+
+you backend  might execute  the same database query thousand of times
+this creates unneccessary database load .
+
+solution: Reddis caching 
+
+instead of querying Mongodb every time:
+
+1 . First,check whether the product  exist in reddis 
+2 . if it exist retrieve  the product  from Reddis
+3 . if does'nt exist it will query to Mongodb
+4 . store the results in reddis 
+5 . Return the result  to the frontend
+
+This is Called a Cache-Aside Pattern
