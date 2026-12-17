@@ -1,0 +1,9 @@
+PING ---> check whether the redis server is responding
+SET ----> store  a value against a key
+GET  ---> Retrieves the value associated  with a key
+DEL  ----> deletes one or more keys 
+UNLINK  ---> deletes keys asynchrously
+EXISTS  ---->  check whether a  key exists
+TYPE ---> checks  the data type of a Redis key
+EXPIRE --> sets an expire time for a key
+TTL ---> Time to Live
