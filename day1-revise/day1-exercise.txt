@@ -1,0 +1,10 @@
+ping - check the server
+set - store the data in the server
+get  - retrieve the data with key
+del  - delete one or more keys
+unlikes - delete the asynchrously
+exists -  check key is exist or not
+type -  check the data of the reddis key
+expire - sets  en expire time to key
+ttl  - time to live the data with that key
+
