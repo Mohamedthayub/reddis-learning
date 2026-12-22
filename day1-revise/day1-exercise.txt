@@ -8,3 +8,12 @@ type -  check the data of the reddis key
 expire - sets  en expire time to key
 ttl  - time to live the data with that key
 
+----------------------------------
+
+beyond more than day 1 exercises
+----------------------------
+
+info --- to know the information about server
+info memory -- to display reddis server information 
+info stats  --- display memory  related statistics
+DBSIZE -- return the number of keys  in the current database.
