@@ -1,0 +1,20 @@
+Project requirement
+Imagine you're developing an authentication system.
+
+When a user requests an OTP:
+1. Generate an OTP.
+2. Store the OTP in Redis.
+3. Set an expiration time of 60 seconds.
+4. Allow the user to retrieve and verify the OTP.
+5. Automatically remove the OTP after 60 seconds.
+
+SET user:otp:101 "4545"
+
+EXPIRE user:otp:101  60
+
+GET user:otp:101  
+
+TTL user:otp:101 
+
+ouput:
+(integer) -2
