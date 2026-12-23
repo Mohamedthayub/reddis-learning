@@ -1,0 +1,161 @@
+Redis Key Naming Conventions
+
+
+Recommended naming  convention 
+
+Use  this format:
+
+entity:identifier:attribute
+
+Examples:
+
+user:101:name 
+user:102:email 
+
+product:201:name
+product:201:price
+
+order:501:status
+order:501:total
+
+session:101
+otp:101
+cart:101
+
+after creating this 
+
+get user:101:name  
+get user:101:email 
+
+get user:102:name
+getm user:102:email
+
+
+Best practices
+1. Use lowercase names.
+2. Separate logical sections using colons.
+3. Use meaningful names.
+4. Be consistent throughout your application.
+5. Include identifiers when storing entity-specific data.
+-----------------------------------------------------------------------------
+
+2. Key Expiration in Redis 
+
+Key expiration means automatically removing a key after a specified amount of time.
+
+SET otp:1001  "54554" -- we set the otp 
+
+EXPIRE  otp:1001 60 -- we set the expire time to the otp
+
+
+explanation:
+
+SET creates the key
+otp:1001 is the key
+987654 is the otp
+EXPIRE  sets the expiration 
+60 means 60 seconds
+
+verify expiration 
+
+TTL otp:1001
+output --> integer 58
+
+After some time:
+TTL otp:1001
+output --> integer 36
+
+After 60 seconds:
+
+GET opt:1001
+
+output:
+(nil)
+
+3. TTL- Time to Live
+
+it tells you how much  time remains before a Redis key expires
+
+SET session:101 "active" EX  300
+
+this creates a session with a 300 second  expiration
+
+
+TTL session:101 --- will tell how much balance time to expire the  session
+
+
+Understanding  TTL responses
+
+Redis return  three important types  of results
+
+TTL results          Meaning 
+
+Positive  number      Remaining lifetime in seconds
+    
+-1                    Key exists but has no expiration 
+
+-2                    Key does not exist
+
+--------------------------------------------------------------- 
+
+
+4. Persistent Keys in Redis
+
+a Persistent key is a key that doesn't have an expiration time
+By default, Redis keys are persistent unless you explicitly configure expiration.
+
+What if you want to remove expiration from a key?
+Redis provides the PERSIST command.
+
+PERSIST key  
+
+if you want to remove the expiration thats when you should use (persist command)
+
+
+
+5. Automatic Key Deletion
+One of Redis's useful features is automatic key expiration.
+
+You don't need to manually delete every temporary key.
+
+Redis handles expiration automatically.
+How does automatic expiration work?
+Consider this example:
+SET otp:1001 "987654" EX 60
+
+
+6. Memory Mangement Basics
+
+Redis primary store data in RAM
+
+
+INFO Memory
+
+you will see information similer to:
+
+
+used_memory:1048576
+used_memory_human:1.00M
+maxmemory:0
+
+Explanation:
+Field	Meaning
+used_memory	Memory currently used by Redis
+used_memory_human	Human-readable memory usage
+maxmemory	Configured memory limit
+
+CONFIG GET maxmemory 
+
+CONFIF SET maxmemory 100mb
+
+
+
+DBSIZE  --- check the number of keys in the selected database
+
+FLUSHDB --- delete all keys  in the current  database
+
+FLUSHALL --- delete  all keys across all logical databases
+
+KEYS * ---  it will list all keys
+
+SCAN  0 -- SCAN incrementally iterates through the keyspace.
