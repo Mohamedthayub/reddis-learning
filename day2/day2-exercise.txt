@@ -1,0 +1,18 @@
+Exercise 1: User management
+
+Task:
+Tasks:
+1. Retrieve user 101's name.
+2. Check whether user 102 exists.
+3. Set user 101's name to expire after 120 seconds.
+4. Check its TTL.
+5. Remove its expiration using PERSIST.
+6. Verify that its TTL returns -1.
+
+
+GET user:101:name 
+EXISTS user:101:name
+EXPIRE user:101:name 120
+TTL user:101:name
+PERSIST user:101:name
+TTL user:101:name
