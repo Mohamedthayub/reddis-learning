@@ -16,3 +16,14 @@ EXPIRE user:101:name 120
 TTL user:101:name
 PERSIST user:101:name
 TTL user:101:name
+
+
+
+Exercise 2: Session management
+
+SET user:101:name "Umapathi"
+EXPIRE  user:101:name  1200
+TTL user:101:name
+PERSIST user:101:name 
+GET  user:101:name
+DEL user:101:name
