@@ -1,0 +1,64 @@
+UnderStanding Redis Data Structure
+ 
+* String
+* Hashes
+* Lists
+* Sets 
+* Sorted Sets 
+
+
+Strings
+--------
+set user:1:name "Thayub"
+
+set user:1:email "thayub@gmail.com"
+
+
+get user:1:name
+
+get user:1:email
+
+-----------------------------
+
+Examplee 2: Page view counter
+
+SET  page:views 0  -- we initialize the value
+
+INCR page:view   --- we increament the value with one
+
+GET page:view  ---  retrieve the value
+
+DECR  page:view  - decrease the value  
+
+
+MSET and MGET 
+Imagine you want to store multiple user details.
+
+Instead of executing multiple SET commands:
+
+MSET   user:01:name  "Mohideen"  user:01:rol  "developer" user:01:city "TVL"
+
+
+MGET user:01:name  user:01:rol  user:01:city
+1) "Mohideen"
+2) "developer"
+3) "TVl"
+
+
+
+3. Redis Hashes
+
+commands
+--------
+
+HSET  --- create or update  fields
+HGET  --- retrieve  one field
+HGETALL --- retrieve all fields 
+HDEL   --- delete fields 
+HEXISTS --- check whether a field exists
+HKEYS  ---  retrieve all fields names 
+HVALS  --- retrieve  all field values
+HLEN   ---  count fields 
+HINCRBY --- increament a numeric fields 
+HMGET   --- retrieve multiple fields 
+
