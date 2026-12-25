@@ -27,3 +27,80 @@ TTL user:101:name
 PERSIST user:101:name 
 GET  user:101:name
 DEL user:101:name
+
+Exercise 3: Redis Keyspace
+
+Create  10 diffrent  Keys
+
+Tasks:
+
+1. Display all keys using KEYS *.
+2. Display only keys beginning with user:.
+3. Explore keys using SCAN.
+4. Count the total keys using DBSIZE.
+5. Switch to database 1.
+6. Create three keys in database 1.
+7. Switch back to database 0 and verify that its original keys still exist.
+
+Output:
+127.0.0.1:6379> KEYS *
+1) "user:101:email"
+2) "user:101:name"
+
+127.0.0.1:6379> KEYS user:*
+1) "user:101:email"
+2) "user:101:name"
+
+127.0.0.1:6379> SCAN 0
+1) "0"
+2) 1) "user:101:email"
+   2) "user:101:name"
+
+
+127.0.0.1:6379> dbsize
+(integer) 2
+
+
+127.0.0.1:6379> select 1
+OK
+127.0.0.1:6379[1]> 
+
+
+127.0.0.1:6379[1]> get user:101:name 
+127.0.0.1:6379[1]> get user:102:name
+127.0.0.1:6379[1]> get user:103:name 
+
+127.0.0.1:6379> get user:101:name
+(nil)
+127.0.0.1:6379> get user:102:name
+(nil)
+127.0.0.1:6379> get user:103:name
+(nil)
+127.0.0.1:6379> 
+
+Exercise 4: Redis Memory management
+
+
+Exercise 4: Memory management
+Tasks:
+# 1. Check Redis memory
+INFO memory
+
+# 2. Check memory limit
+CONFIG GET maxmemory
+
+# 3. Check eviction policy
+CONFIG GET maxmemory-policy
+
+# 4. Configure memory limit
+CONFIG SET maxmemory 10mb
+
+# 5. Configure LRU
+CONFIG SET maxmemory-policy allkeys-lru
+
+# 6. Verify configuration
+CONFIG GET maxmemory-policy
+
+# 7. Reset configuration
+CONFIG SET maxmemory-policy noeviction
+CONFIG SET maxmemory 0
