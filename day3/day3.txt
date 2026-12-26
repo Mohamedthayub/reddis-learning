@@ -62,3 +62,58 @@ HLEN   ---  count fields
 HINCRBY --- increament a numeric fields 
 HMGET   --- retrieve multiple fields 
 
+
+127.0.0.1:6379> HSET user:2 name "Kaja" age 29
+(integer) 2
+----------------------------------------------
+127.0.0.1:6379> HGET user:2 age
+"29"
+---------------------------------------------
+127.0.0.1:6379> HGETALL user:2
+1) "name"
+2) "Kaja"
+3) "age"
+4) "29"
+---------------------------------------------------
+127.0.0.1:6379> HDEL user:1 age
+(integer) 1
+-------------------------------------------------
+127.0.0.1:6379> HEXISTS  user:2 name
+(integer) 1
+------------------------------------------------
+127.0.0.1:6379> HKEYS  user:2 
+1) "name"
+2) "age"
+----------------------------------------------------
+127.0.0.1:6379> HVALS  user:2
+1) "Kaja"
+2) "29"
+-------------------------------------------------
+
+127.0.0.1:6379> HLEN user:2
+(integer) 2
+------------------------------------------------------
+127.0.0.1:6379> HMGET user:2  name age 
+1) "Kaja"
+2) "29"
+-----------------------------------
+
+
+4. Redis Lists
+What are Redis Lists?
+Redis Lists are ordered collections of strings.
+
+You can insert elements at the beginning or end of a list.
+
+
+important commands:
+
+LPUSH  -- insert elements at  the beginning
+RPUSH  --  insert elements ad the end
+LPOP   --  Remove an element from the begining 
+RPOP   --  Remove an element  from the end
+LRANCE  -- Retrieve a range of elements
+LLEN    -- Get list length 
+LINDEX  -- Retrieve an element  by index
+LREM    -- Remove matching elements 
+LTRIM   --  Keep Only a specific range
